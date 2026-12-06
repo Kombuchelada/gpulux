@@ -53,8 +53,15 @@ gpulux static cyan --no-save         # don't persist; reverts on power cycle
 gpulux static cyan --dry-run         # print the register writes, touch nothing
 ```
 
-Changes are saved to the card by default, so they survive reboots and need no software running. Pass
+Effects are saved to the card by default, so they survive reboots and need no software running. Pass
 `--no-save` for anything that changes often, to avoid wearing the controller's flash.
+
+`gpulux off` is the exception: the card doesn't keep it across a power cycle, and the last saved effect
+comes back. To keep the LEDs dark, save a black static color first:
+
+```sh
+gpulux static 000000 && gpulux off
+```
 
 | Effect | Colors | Effect | Colors |
 |---|---|---|---|
@@ -143,7 +150,7 @@ controllers.
 - **`no LED controller answered`**: the card is listed, but nothing replied at `0x68` on any of its I²C
   adapters. Only the NVIDIA proprietary driver has been tried. Please open a card report with
   `gpulux info --force` and `i2cdetect -l` output.
-- **Lights reset after reboot**: you used `--no-save`.
+- **Lights reset after reboot**: you used `--no-save`, or you used `off` (see [Usage](#usage)).
 
 ## How it works
 

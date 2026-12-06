@@ -34,7 +34,8 @@ firmware 18 and chip `0x8232`. Other registers don't read back meaningfully.
 | `0x3F` | write `0` to persist the current state across power cycles; wait about 1 s before writing it |
 | `0x46` | flags for wave and color-cycle: bit 0 = use custom color slots, bit 1 = reverse direction |
 
-Effects take effect immediately. `0x3F` only controls whether they survive a power cycle.
+Effects take effect immediately. `0x3F` only controls whether they survive a power cycle. The `0x2D`
+zone mask is not kept: after a power cycle all zones are back on, running the last saved effect.
 
 ## Applying an effect
 
@@ -78,4 +79,6 @@ The set of effects each card offers is in `src/gpulux/cards.py`.
 ## Observed on hardware
 
 On the RTX 4070 Ti SUPRIM: static color, rainbow wave, and `off` with mask `2`, which darkens only the LEDs
-behind the fans. Nothing else in this document has been observed yet.
+behind the fans. A saved `off` with mask `7` did not survive power cycles: the saved effect came back. A
+saved static `000000` followed by `off` leaves the card dark. Nothing else in this document has been
+observed yet.
