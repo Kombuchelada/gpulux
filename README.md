@@ -169,3 +169,11 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 gpulux is an independent project. It isn't affiliated with or endorsed by Micro-Star International (MSI)
 or NVIDIA. MSI, Mystic Light, MSI Center, SUPRIM, GeForce and RTX are trademarks of their respective
 owners, used here only to describe compatibility. No warranty ([MIT](LICENSE)); use at your own risk.
+
+## Support
+
+- **Questions and ideas:** ask in [Discussions](https://github.com/Kombuchelada/kombuchelada.github.io/discussions), one forum for all my projects.
+- **Bugs:** [open an issue](https://github.com/Kombuchelada/gpulux/issues/new/choose).
+- **No GitHub account:** [other ways to reach me](https://kombuchelada.github.io/#help).
+
+If gpulux is useful to you, you can [support my work on Ko-fi](https://ko-fi.com/captain_dan).
