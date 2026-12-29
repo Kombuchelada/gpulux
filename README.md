@@ -11,11 +11,14 @@ It talks to the card's LED controller directly over the GPU's I²C bus. The regi
 in [docs/protocol.md](docs/protocol.md).
 
 > [!WARNING]
-> **Only tested on one card: MSI RTX 4070 Ti SUPRIM** (PCI `10de:2782`, subsystem `1462:5133`) with the
-> NVIDIA proprietary driver. Even there, only static color, rainbow wave and turning zones off were confirmed
-> by eye. The other effects are implemented but haven't been observed. The
-> [other cards listed below](#supported-cards) are believed to use the same LED controller, but gpulux hasn't
-> been run on any of them. It writes to your GPU's LED controller, so use it at your own risk.
+> **Only tested on two cards**, both with the NVIDIA proprietary driver:
+>
+> - **MSI RTX 4070 Ti SUPRIM** (`1462:5133`): static color, rainbow wave and turning zones off confirmed by eye.
+> - **MSI RTX 4070 Ti GAMING SLIM** (`1462:e130`): its owner
+>   [reports](https://github.com/Kombuchelada/gpulux/issues/1) that every effect the card offers seems to work.
+>
+> The [other cards listed below](#supported-cards) are believed to use the same LED controller, but gpulux
+> hasn't been run on any of them. It writes to your GPU's LED controller, so use it at your own risk.
 > [Card reports](https://github.com/Kombuchelada/gpulux/issues/new?template=card-report.md) are very welcome.
 
 ## Install
@@ -42,7 +45,7 @@ echo 'KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"' | sudo tee /etc/udev/rules
 ```sh
 gpulux info                          # find the card, read the controller, list its effects
 gpulux off                           # all GPU LEDs off
-gpulux off --zones front             # just the fan LEDs (zones: front, side, back)
+gpulux off --zones front             # just the fan LEDs (zones: front, side, back; not every card has all three)
 gpulux static ff0000                 # solid red; colors are RRGGBB or red/green/blue/white/...
 gpulux static white -b 2             # brightness 1-5
 gpulux breathing blue purple -s slow
@@ -112,7 +115,7 @@ aren't listed are skipped unless you pass `--force`.
 | RTX 4070 Ti GAMING TRIO | `10de:2782` | `1462:5132` | untested |
 | RTX 4070 Ti SUPRIM | `10de:2782` | `1462:5133` | ✅ tested |
 | RTX 4070 Ti GAMING TRIO WHITE | `10de:2782` | `1462:5139` | untested |
-| RTX 4070 TI GAMING SLIM | `10de:2782` | `1462:e130` | untested |
+| RTX 4070 TI GAMING SLIM | `10de:2782` | `1462:e130` | ✅ [tested by owner](https://github.com/Kombuchelada/gpulux/issues/1) |
 | RTX 4070 Ti GAMING SLIM WHITE | `10de:2782` | `1462:e132` | untested |
 | RTX 4070 SUPER 12G GAMING SLIM | `10de:2783` | `1462:513f` | untested |
 | RTX 4070 SUPER 12G GAMING SLIM WUKONG EDITION | `10de:2783` | `1462:51c0` | untested |

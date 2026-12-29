@@ -18,8 +18,14 @@ Identify the controller with two reads (neither changes state):
 | `0xEC` | 4 bytes | LED type, module type (big-endian 16-bit), firmware version |
 | `0xED` | 2 bytes | chip ID, big-endian |
 
-The tested card (RTX 4070 Ti SUPRIM, `10de:2782` / `1462:5133`) reports LED type 17, module `0x0000`,
-firmware 18 and chip `0x8232`. Other registers don't read back meaningfully.
+The tested cards report:
+
+| Card | LED type | Module | Firmware | Chip |
+|---|---|---|---|---|
+| RTX 4070 Ti SUPRIM (`10de:2782` / `1462:5133`) | 17 | `0x0000` | 18 | `0x8232` |
+| RTX 4070 Ti GAMING SLIM (`10de:2782` / `1462:e130`) | 81 | `0x0000` | 25 | `0x8232` |
+
+Other registers don't read back meaningfully.
 
 ## Registers
 
@@ -80,5 +86,10 @@ The set of effects each card offers is in `src/gpulux/cards.py`.
 
 On the RTX 4070 Ti SUPRIM: static color, rainbow wave, and `off` with mask `2`, which darkens only the LEDs
 behind the fans. A saved `off` with mask `7` did not survive power cycles: the saved effect came back. A
-saved static `000000` followed by `off` leaves the card dark. Nothing else in this document has been
-observed yet.
+saved static `000000` followed by `off` leaves the card dark.
+
+On the RTX 4070 Ti GAMING SLIM ([owner report](https://github.com/Kombuchelada/gpulux/issues/1)): every effect
+the card offers seems to work. Its only visible lighting is the "msi" logo on the side, which is the `side`
+zone.
+
+Nothing else in this document has been observed yet.
