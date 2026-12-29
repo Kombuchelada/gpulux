@@ -6,7 +6,10 @@ import os
 from .cards import CARDS, CORE
 from .protocol import EFFECTS
 
-TESTED = {(0x2782, 0x5133)}  # RTX 4070 Ti SUPRIM
+TESTED = {
+    (0x2782, 0x5133),  # RTX 4070 Ti SUPRIM
+    (0x2782, 0xE130),  # RTX 4070 Ti GAMING SLIM (owner report, issue #1)
+}
 
 
 def card_label(card):

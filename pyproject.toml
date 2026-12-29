@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gpulux"
 dynamic = ["version"]
-description = "RGB lighting control on Linux for MSI RTX 40-series graphics cards (RTX 4070 Ti SUPRIM tested)"
+description = "RGB lighting control on Linux for MSI RTX 40-series graphics cards (RTX 4070 Ti SUPRIM and GAMING SLIM tested)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
